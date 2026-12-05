@@ -1,0 +1,286 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   SacchaSathi — tactile neumorphism
+   ZERO GRADIENTS: every surface, shadow and accent below is a flat solid
+   colour or a dual-light shadow. No gradients, blur or glass effects.
+   ========================================================================== */
+
+:root {
+  --surface: #eceaf6;
+  --surface-alt: #e7e4f2;
+  --surface-deep: #e2dfef;
+  --ink: #1e1b3a;
+  --ink-soft: #5e5a80;
+  --shadow-dark: #cfcce0;
+  --shadow-light: #ffffff;
+
+  --out: 8px 8px 18px var(--shadow-dark), -8px -8px 18px var(--shadow-light);
+  --out-sm: 4px 4px 10px var(--shadow-dark), -4px -4px 10px var(--shadow-light);
+  --in: inset 5px 5px 10px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light);
+  --in-sm: inset 3px 3px 7px var(--shadow-dark), inset -3px -3px 7px var(--shadow-light);
+
+  color-scheme: light;
+}
+
+html.dark {
+  --surface: #1e202c;
+  --surface-alt: #1b1d28;
+  --surface-deep: #171923;
+  --ink: #f1f0fa;
+  --ink-soft: #9895b8;
+  --shadow-dark: #14151e;
+  --shadow-light: #282b3a;
+
+  --out: 8px 8px 18px var(--shadow-dark), -8px -8px 18px var(--shadow-light);
+  --out-sm: 4px 4px 10px var(--shadow-dark), -4px -4px 10px var(--shadow-light);
+  --in: inset 5px 5px 10px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light);
+  --in-sm: inset 3px 3px 7px var(--shadow-dark), inset -3px -3px 7px var(--shadow-light);
+
+  color-scheme: dark;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--surface);
+  color: var(--ink);
+  font-family: Inter, 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: #4f46e5;
+  color: #ffffff;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--shadow-dark) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--shadow-dark);
+  border-radius: 999px;
+  border: 2px solid var(--surface);
+}
+
+:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 3px;
+}
+
+@layer components {
+  /* Extruded (raised) surface */
+  .neu-out {
+    background-color: var(--surface);
+    box-shadow: var(--out);
+    border-radius: 22px;
+  }
+  .neu-out-dark {
+    background-color: #1e202c;
+    box-shadow: 8px 8px 18px #14151e, -8px -8px 18px #282b3a;
+    border-radius: 22px;
+  }
+
+  /* Small extruded pill */
+  .neu-sm {
+    background-color: var(--surface);
+    box-shadow: var(--out-sm);
+    border-radius: 14px;
+  }
+  .neu-sm-dark {
+    background-color: #1e202c;
+    box-shadow: 4px 4px 10px #14151e, -4px -4px 10px #282b3a;
+    border-radius: 14px;
+  }
+
+  /* Recessed (inset) well */
+  .neu-in {
+    background-color: var(--surface-alt);
+    box-shadow: var(--in);
+    border-radius: 18px;
+  }
+  .neu-in-dark {
+    background-color: #1b1d28;
+    box-shadow: inset 5px 5px 10px #14151e, inset -5px -5px 10px #282b3a;
+    border-radius: 18px;
+  }
+
+  .neu-in-sm {
+    background-color: var(--surface-alt);
+    box-shadow: var(--in-sm);
+    border-radius: 12px;
+  }
+
+  /* Tactile button base */
+  .neu-btn {
+    background-color: var(--surface);
+    box-shadow: var(--out-sm);
+    color: var(--ink);
+    border-radius: 14px;
+    transition: box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease;
+    will-change: transform;
+  }
+  .neu-btn:active {
+    box-shadow: var(--in-sm);
+    transform: scale(0.97);
+  }
+  .neu-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: var(--out-sm);
+  }
+
+  /* Recessed track used by sliders, tabs and progress rails */
+  .neu-track {
+    background-color: var(--surface-alt);
+    box-shadow: var(--in-sm);
+    border-radius: 999px;
+  }
+
+  .neu-chip {
+    background-color: var(--surface);
+    box-shadow: var(--out-sm);
+    border-radius: 999px;
+  }
+
+  .label-caps {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Recessed-track slider with extruded thumb
+   -------------------------------------------------------------------------- */
+input[type='range'].neu-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 32px;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+}
+
+input[type='range'].neu-range::-webkit-slider-runnable-track {
+  height: 14px;
+  border-radius: 999px;
+  background-color: var(--surface-alt);
+  box-shadow: var(--in-sm);
+}
+
+input[type='range'].neu-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -5px;
+  border-radius: 999px;
+  background-color: var(--surface);
+  border: 4px solid var(--thumb-color, #4f46e5);
+  box-shadow: var(--out-sm);
+  transition: transform 140ms ease;
+}
+
+input[type='range'].neu-range:active::-webkit-slider-thumb {
+  transform: scale(0.94);
+}
+
+input[type='range'].neu-range::-moz-range-track {
+  height: 14px;
+  border-radius: 999px;
+  background-color: var(--surface-alt);
+  box-shadow: var(--in-sm);
+}
+
+input[type='range'].neu-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background-color: var(--surface);
+  border: 4px solid var(--thumb-color, #4f46e5);
+  box-shadow: var(--out-sm);
+}
+
+input[type='range'].neu-range:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Solid, flat skeleton shimmer substitute: no gradient, just a flat pulse. */
+@keyframes flat-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+.flat-pulse {
+  animation: flat-pulse 1.8s ease-in-out infinite;
+}
+
+@media print {
+  .print-hide {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+    color: #111111;
+  }
+  .neu-out,
+  .neu-in,
+  .neu-sm {
+    box-shadow: none !important;
+    border: 1px solid #cccccc;
+    background: #ffffff !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
